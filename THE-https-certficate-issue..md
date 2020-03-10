@@ -33,7 +33,7 @@ Here is a wrap-up list of the major issues that we had, and that could be useful
 
 3. [Pod lifecycle](https://cloud.google.com/kubernetes-engine/docs/concepts/pod). On a kubernetes cluster, when you create a pod (or install something with helm) through a script, it will continue even if the pod is not ready. That is why you should add some flags during your install, or make sure the pod is ready ([this file](https://github.com/neurolibre/terraform-binderhub/blob/1b3d738f7996d8dbe6f3e318e00cf13427bb3a30/cloud-init/kubeadm/master.yaml#L38) for example is here just to say that the node was indeed initialized).
 
-4. 
+4. [No LBaaS for Ingress](https://blog.getambassador.io/kubernetes-ingress-nodeport-load-balancers-and-ingress-controllers-6e29f1c44f2d). A kubernetes cluster runs on its own network, this sometimes leads to (funny?) moments when you as a sudoer cannot access/view a pod you just created. To connect this network to the external network (public one or on your machine), you need an ingress. Where most of people uses the `LoadBalancer` service from their cloud service, we first tried with `NodePort` which exposes the application on a port in your cluster. It was not working when we realized that we don't need such service (we already have an assigned public IP on our instance)! So we choose the third option (sadly not mentionned often) `ClusterIP`, which uses a static IP for your cluster.
 
 ## Future considerations
-Even if the solution seems to work, they are still some avenue for improvements. Specifically having a load balancer
+Even if the solution seems to work, they are still some avenue for improvements. Specifically having a load balancer on a separate instance to redirect the users on multiples neurolibre servers (main from other countries, test servers etc..) with just one public IP.
