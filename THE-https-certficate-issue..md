@@ -37,3 +37,5 @@ Here is a wrap-up list of the major issues that we had, and that could be useful
 
 ## Future considerations
 Even if the solution seems to work, they are still some avenue for improvements. Specifically having a load balancer on a separate instance to redirect the users on multiples neurolibre servers (main from other countries, test servers etc..) with just one public IP.
+
+*Loic Tetrel*,
